@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useState } from "react";
 import { useAppDispatch } from "./useAppDispatch";
 import { useAppSelector } from "./useAppSelector";
@@ -31,7 +31,7 @@ export const useLabReports = () => {
   const getAllReports = useCallback(async () => {
     try {
       await dispatch(fetchLabReports()).unwrap();
-    } catch (err) {
+    } catch {
       // Error is handled by the reducer.
     }
   }, [dispatch]);
@@ -40,7 +40,7 @@ export const useLabReports = () => {
     async (patientId: number) => {
       try {
         await dispatch(fetchLabReportsByPatient(patientId)).unwrap();
-      } catch (err) {
+      } catch {
         // Error is handled by the reducer.
       }
     },
@@ -51,7 +51,7 @@ export const useLabReports = () => {
     async (doctorId: number) => {
       try {
         await dispatch(fetchLabReportsByDoctor(doctorId)).unwrap();
-      } catch (err) {
+      } catch {
         // Error is handled by the reducer.
       }
     },
@@ -62,7 +62,7 @@ export const useLabReports = () => {
     async (id: number) => {
       try {
         await dispatch(fetchLabReportById(id)).unwrap();
-      } catch (err) {
+      } catch {
         // Error is handled by the reducer.
       }
     },
@@ -77,7 +77,7 @@ export const useLabReports = () => {
       try {
         await dispatch(createLabReport({ reportData, file })).unwrap();
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },
@@ -89,7 +89,7 @@ export const useLabReports = () => {
       try {
         await dispatch(updateLabReport({ id, reportData, file })).unwrap();
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },
@@ -101,7 +101,7 @@ export const useLabReports = () => {
       try {
         await dispatch(deleteLabReport(id)).unwrap();
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },
@@ -130,7 +130,7 @@ export const useLabReports = () => {
         window.URL.revokeObjectURL(url);
 
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },
@@ -153,7 +153,7 @@ export const useLabReports = () => {
         setUploadedFileState(file);
 
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },

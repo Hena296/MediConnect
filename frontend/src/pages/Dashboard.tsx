@@ -69,8 +69,12 @@ const Dashboard: React.FC = () => {
     };
 
     fetchData();
-  }, [user?.role]);
-
+  }, [
+  user?.role,
+  getMedicalRecords,
+  getLabReports,
+  getPrescriptions,
+]);
   const getSummaryCards = () => [
     {
       title: "Medical Records",

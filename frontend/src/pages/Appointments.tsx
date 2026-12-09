@@ -98,7 +98,7 @@ const Appointments: React.FC = () => {
   }, [userRole, getAppointments, getMyUpcomingAppointments]);
 
   useEffect(() => {
-    if (!user) return;
+  if (!user?.id) return;
 
     loadAppointments();
 

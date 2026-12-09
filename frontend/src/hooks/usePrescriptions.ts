@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useState } from "react";
 import { useAppDispatch } from "./useAppDispatch";
 import { useAppSelector } from "./useAppSelector";
@@ -35,7 +35,7 @@ export const usePrescriptions = () => {
   const getAllPrescriptions = useCallback(async () => {
     try {
       await dispatch(fetchPrescriptions()).unwrap();
-    } catch (err) {
+    } catch {
       // Error is handled by the reducer.
     }
   }, [dispatch]);
@@ -44,7 +44,7 @@ export const usePrescriptions = () => {
     async (id: number) => {
       try {
         await dispatch(fetchPrescriptionById(id)).unwrap();
-      } catch (err) {
+      } catch {
         // Error is handled by the reducer.
       }
     },
@@ -67,7 +67,7 @@ export const usePrescriptions = () => {
         }
 
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },
@@ -91,7 +91,7 @@ export const usePrescriptions = () => {
         }
 
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },
@@ -102,7 +102,7 @@ export const usePrescriptions = () => {
     async (id: number) => {
       try {
         await dispatch(deletePrescription(id)).unwrap();
-      } catch (err) {
+      } catch {
         // Error is handled by the reducer.
       }
     },
@@ -138,7 +138,7 @@ export const usePrescriptions = () => {
         window.URL.revokeObjectURL(url);
 
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },
@@ -161,7 +161,7 @@ export const usePrescriptions = () => {
         setUploadedFileState(file);
 
         return true;
-      } catch (err) {
+      } catch {
         return false;
       }
     },

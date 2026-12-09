@@ -1,4 +1,4 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+﻿import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { LabReport } from "../../types";
 import { labReportsApi } from "../../services/api";
 
@@ -104,7 +104,7 @@ export const downloadLabReportFile = createAsyncThunk(
       const response = await labReportsApi.downloadFile(id);
       // Return the Blob directly - we've configured Redux to ignore this non-serializable value
       return response.data;
-    } catch (error) {
+    } catch {
 
       return rejectWithValue("Failed to download file");
     }

@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+﻿import { useCallback } from 'react';
 import { useAppDispatch, useAppSelector } from './useAppDispatch';
 import { RootState } from '../store';
 import {
@@ -29,7 +29,7 @@ export const useChatbot = () => {
     try {
       await dispatch(createChatSession()).unwrap();
       return true;
-    } catch (err) {
+    } catch {
 
       return false;
     }
@@ -39,7 +39,7 @@ export const useChatbot = () => {
     try {
       await dispatch(fetchChatSessions()).unwrap();
       return true;
-    } catch (err) {
+    } catch {
 
       return false;
     }
@@ -50,7 +50,7 @@ export const useChatbot = () => {
       try {
         await dispatch(fetchChatSession(sessionId)).unwrap();
         return true;
-      } catch (err) {
+      } catch {
 
         return false;
       }
@@ -63,7 +63,7 @@ export const useChatbot = () => {
       try {
         await dispatch(sendMessage({ sessionId, content })).unwrap();
         return true;
-      } catch (err) {
+      } catch {
 
         return false;
       }
@@ -76,7 +76,7 @@ export const useChatbot = () => {
       try {
         await dispatch(fetchChatHistory(sessionId)).unwrap();
         return true;
-      } catch (err) {
+      } catch {
 
         return false;
       }
@@ -89,7 +89,7 @@ export const useChatbot = () => {
       try {
         await dispatch(endChatSession(sessionId)).unwrap();
         return true;
-      } catch (err) {
+      } catch {
 
         return false;
       }
@@ -101,7 +101,7 @@ export const useChatbot = () => {
     try {
       await dispatch(fetchChatbotConfig()).unwrap();
       return true;
-    } catch (err) {
+    } catch {
 
       return false;
     }

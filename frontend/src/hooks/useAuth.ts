@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+﻿import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from './useAppDispatch';
 import { useAppSelector } from './useAppSelector';
@@ -20,7 +20,7 @@ export const useAuth = () => {
       try {
         await dispatch(loginAction({ email, password })).unwrap();
         navigate('/dashboard');
-      } catch (err) {
+      } catch {
         // Error is handled by the reducer
       }
     },
@@ -38,7 +38,7 @@ export const useAuth = () => {
       try {
         await dispatch(registerAction(userData)).unwrap();
         navigate('/login');
-      } catch (err) {
+      } catch {
         // Error is handled by the reducer
       }
     },
@@ -53,7 +53,7 @@ export const useAuth = () => {
   const getProfile = useCallback(async () => {
     try {
       await dispatch(getProfileAction()).unwrap();
-    } catch (err) {
+    } catch {
       // Error is handled by the reducer
     }
   }, [dispatch]);
